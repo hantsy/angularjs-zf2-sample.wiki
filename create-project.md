@@ -1,5 +1,5 @@
 
-#Create a restfule application with AngularJS and Zend 2 framework
+#Create a restful application with AngularJS and Zend 2 framework
 
 
 This example application uses AngularJS/Bootstrap as frontend and Zend2 Framework as REST API producer.
@@ -7,7 +7,7 @@ This example application uses AngularJS/Bootstrap as frontend and Zend2 Framewor
 
 ##The backend code
 
-This backend code reuses the database scheme of the official Zend Tutorial, and gets REST API support from the Zend community.
+This backend code reuses the database scheme and codes of the official Zend Tutorial, and gets REST API support from the Zend community.
 
 * [Getting Started with Zend Framework 2](http://zf2.readthedocs.org/en/latest/user-guide/overview.html)
 * [Getting Started with REST and Zend Framework 2](http://hounddog.github.io/blog/getting-started-with-rest-and-zend-framework-2/)
