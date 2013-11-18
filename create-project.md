@@ -162,7 +162,7 @@ I do not want to duplicate the codes in this post, please checkout the codes git
 Clone the source from github.com.
 
 <pre>
-[https://github.com/hantsy/angularjs-zf2-sample](https://github.com/hantsy/angularjs-zf2-sample)
+git clone https://github.com/hantsy/angularjs-zf2-sample
 </pre>
 
 Run `php composer.phar install` to install the depencies automaticially. This applicalication also used *Composer* to manage the dependencies.
