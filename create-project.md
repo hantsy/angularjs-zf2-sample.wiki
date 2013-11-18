@@ -159,6 +159,14 @@ I do not want to duplicate the codes in this post, please checkout the codes git
 
 ## Run the application
 
+Clone the source from github.com.
+
+<pre>
+[https://github.com/hantsy/angularjs-zf2-sample](https://github.com/hantsy/angularjs-zf2-sample)
+</pre>
+
+Run `php composer.phar install` to install the depencies automaticially. This applicalication also used *Composer* to manage the dependencies.
+
 Create a vhost setting in Apache for this application, set the value of the *DocumentRoot* is *&lt;your application path>/public*.
 
 <pre>
@@ -191,4 +199,4 @@ Start apache server.
 
 Open browser, navigate to [http://zf2-tutorial.localhost/app/index.html#/albums](http://zf2-tutorial.localhost/app/index.html#/albums).
 
-![albums](https://github.com/hantsy/angularjs-zf2-sample/wiki/zf2-tutorial.png)
+![albums](https://github.com/hantsy/angularjs-zf2-sample/wiki/zf-tutorial.png)
