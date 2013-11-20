@@ -200,3 +200,14 @@ Start apache server.
 Open browser, navigate to [http://zf2-tutorial.localhost/app/index.html#/albums](http://zf2-tutorial.localhost/app/index.html#/albums).
 
 ![albums](https://github.com/hantsy/angularjs-zf2-sample/wiki/zf-tutorial.png)
+
+##Sample codes
+
+Clone the sources from my github.com.
+
+	git clone https://github.com/hantsy/angularjs-zf2-sample
+
+And switch to `stage1` branch.
+
+	git checkout stage1
+

@@ -145,9 +145,9 @@ You can use Doctrine command line tools to validate the schema declaration in th
 vendor\bin\doctrine-module orm:validate-schema
 </pre>
 
-Unlike the before `Album` class, Doctrine require all the properties are private or protected.
+Unlike the before `Album` class, Doctrine requires all the properties are private or protected.
 
-You can also use Doctrine tools to create the table from the annotations.
+You can also use Doctrine command line tools to generate the table from the annotations.
 
 Remove the table *album*, and execute the following command.
 
@@ -269,4 +269,6 @@ Another issue I encountered is I have to use the FQN name(*Album\Model\Album*) t
 
 If you find where is configured incorrectly, please let me know. Thanks.
 
-Sample codes: [https://github.com/hantsy/angularjs-zf2-sample](https://github.com/hantsy/angularjs-zf2-sample)
+##Sample codes
+
+Clone the sample codes from my github.com: [https://github.com/hantsy/angularjs-zf2-sample](https://github.com/hantsy/angularjs-zf2-sample)
