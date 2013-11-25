@@ -210,6 +210,73 @@ Update the `get` method of `AlbumController`, we have to fetch the related prope
 
 Use a Doctrine specific **fetch join** to get album by id, and the related artists, songs in the same query.
 
+Create a new album.html page.
+
+<pre>
+<div ng-controller="AlbumCtrl">
+
+    <div class="row-fluid">
+        <div class="span3">
+            <img src="../../app/img/holder.png" width="128" height="128">
+        </div>
+        <span class="span9">
+            <h2>{{album.title}}</h2>
+            <p>{{album.songs.length}} SONGS, <span ng-repeat="u in album.artists">{{u.name}}</span></p>
+        </span>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>NAME</th>
+                <th width="50px">DURATION</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr ng-repeat="e in album.songs">
+                <td>{{e.name}}</td>
+                <td>{{e.duration}}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>
+        <a href="#/albums" class="btn btn-success">
+            <b class="icon-home"></b>Back to Album List
+        </a>
+    </p>
+</div>
+</pre>
+
+Add album routing and album controller.
+
+<pre>
+//app.js
+$routeProvider
+.....
+.when('/album/:id', {templateUrl: 'partials/album.html', controller: 'AlbumCtrl'})
+</pre>
+
+
+<pre>
+//controllers.js
+ as.controller('AlbumCtrl', function($scope, $rootScope, $http, $routeParams, $location) {
+        $scope.album = {};
+        
+        var load = function() {
+            console.log('call load()...');
+            $http.get($rootScope.appUrl + '/albums/' + $routeParams['id'])
+                    .success(function(data, status, headers, config) {
+                        $scope.album = data;
+                    });
+        };
+
+        load();  
+    });
+</pre>
+
+Run the project.
+
+![album page](https://github.com/hantsy/angularjs-zf2-sample/wiki/album-details.png)
 
 
 ##Sample codes
