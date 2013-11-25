@@ -191,21 +191,21 @@ Ideally, it could include an cover image(use a dummy image here), album title, c
 Update the `get` method of `AlbumController`, we have to fetch the related properties together. By default, the relations of `Artist` and `Song` are `LAZY`.
 
 <pre>
-    public function get($id) {
-        $em = $this
-                ->getServiceLocator()
-                ->get('Doctrine\ORM\EntityManager');
+public function get($id) {
+$em = $this
+	->getServiceLocator()
+	->get('Doctrine\ORM\EntityManager');
 
-        $album = $em->find('Album\Model\Album', $id);
-        
-        $results= $em->createQuery('select a, u, s from Album\Model\Album a join a.artists u join a.songs s where a.id=:id')
-                ->setParameter("id", $id)
-                ->getArrayResult();
+$album = $em->find('Album\Model\Album', $id);
 
-        //print_r($results);
-        
-        return new JsonModel($results[0]);
-    }
+$results= $em->createQuery('select a, u, s from Album\Model\Album a join a.artists u join a.songs s where a.id=:id')
+	->setParameter("id", $id)
+	->getArrayResult();
+
+//print_r($results);
+
+return new JsonModel($results[0]);
+}
 </pre>
 
 Use a Doctrine specific **fetch join** to get album by id, and the related artists, songs in the same query.
@@ -213,38 +213,38 @@ Use a Doctrine specific **fetch join** to get album by id, and the related artis
 Create a new album.html page.
 
 <pre>
-<div ng-controller="AlbumCtrl">
+&lt;div ng-controller="AlbumCtrl">
 
-    <div class="row-fluid">
-        <div class="span3">
-            <img src="../../app/img/holder.png" width="128" height="128">
-        </div>
-        <span class="span9">
-            <h2>{{album.title}}</h2>
-            <p>{{album.songs.length}} SONGS, <span ng-repeat="u in album.artists">{{u.name}}</span></p>
-        </span>
-    </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>NAME</th>
-                <th width="50px">DURATION</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr ng-repeat="e in album.songs">
-                <td>{{e.name}}</td>
-                <td>{{e.duration}}</td>
-            </tr>
-        </tbody>
-    </table>
+    &lt;div class="row-fluid">
+        &lt;div class="span3">
+            &lt;img src="../../app/img/holder.png" width="128" height="128">
+        &lt;/div>
+        &lt;span class="span9">
+            &lt;h2>{{album.title}}&lt;/h2>
+            &lt;p>{{album.songs.length}} SONGS, &lt;span ng-repeat="u in album.artists">{{u.name}}&lt;/span>&lt;/p>
+        &lt;/span>
+    &lt;/div>
+    &lt;table class="table">
+        &lt;thead>
+            &lt;tr>
+                &lt;th>NAME&lt;/th>
+                &lt;th width="50px">DURATION&lt;/th>
+            &lt;/tr>
+        &lt;/thead>
+        &lt;tbody>
+            &lt;tr ng-repeat="e in album.songs">
+                &lt;td>{{e.name}}&lt;/td>
+                &lt;td>{{e.duration}}&lt;/td>
+            &lt;/tr>
+        &lt;/tbody>
+    &lt;/table>
 
-    <p>
-        <a href="#/albums" class="btn btn-success">
-            <b class="icon-home"></b>Back to Album List
-        </a>
-    </p>
-</div>
+    &lt;p>
+        &lt;a href="#/albums" class="btn btn-success">
+            &lt;b class="icon-home">&lt;/b>Back to Album List
+        &lt;/a>
+    &lt;/p>
+&lt;/div>
 </pre>
 
 Add album routing and album controller.
