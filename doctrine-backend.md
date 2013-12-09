@@ -1,4 +1,3 @@
-
 #Create a restful application with AngularJS and Zend 2 framework
 
 
@@ -272,3 +271,9 @@ If you find where is configured incorrectly, please let me know. Thanks.
 ##Sample codes
 
 Clone the sample codes from my github.com: [https://github.com/hantsy/angularjs-zf2-sample](https://github.com/hantsy/angularjs-zf2-sample)
+
+	git clone https://github.com/hantsy/angularjs-zf2-sample
+
+And switch to `stage2` branch.
+
+	git checkout stage2
