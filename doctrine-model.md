@@ -1,4 +1,3 @@
-
 #Modeling with Doctrine
 
 In this post, we try to use [Doctrine](http://www.doctrine-project.org) to make the models richer, and make it more like a real world application.
@@ -15,7 +14,7 @@ An `Album` could be accomplished by more than one `Artist`.
 
 An `Album` includes several `Song`s.
 
-An `Artist` is a generalized `Person`.
+An `Artist` is a specified `Person`.
 
 In Doctrine ORM, it is easy to describe the relation between models.
 
